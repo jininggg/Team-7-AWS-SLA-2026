@@ -59,6 +59,22 @@ export class AuthStack extends cdk.Stack {
     });
     this.userProfilesTable.grantWriteData(postConfirmationFn);
 
+    // ─── Lambda: Route Management ───────────────────────────────────────────────
+    const routeManagementFn = new lambda.Function(this, "RouteManagementFn", {
+      functionName: "routeguard-route-management",
+      runtime: lambda.Runtime.NODEJS_20_X,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset(
+        path.join(__dirname, "../../src/lambdas/user-route-management")
+      ),
+      environment: {
+        USER_PROFILES_TABLE: this.userProfilesTable.tableName,
+      },
+      timeout: cdk.Duration.seconds(10),
+      memorySize: 256,
+    });
+    this.userProfilesTable.grantReadWriteData(routeManagementFn);
+
     // ─── Lambda: Caregiver Management ────────────────────────────────────────────
     const caregiverManagementFn = new lambda.Function(this, "CaregiverManagementFn", {
       functionName: "routeguard-caregiver-management",
@@ -198,15 +214,17 @@ export class AuthStack extends cdk.Stack {
     resolveResource.addMethod("PUT", mockIntegration, protectedMethodOptions);
 
     // ── Routes endpoints ─────────────────────────────────────────────────────────
+    const routeIntegration = new apigateway.LambdaIntegration(routeManagementFn);
+
     const routes = this.api.root.addResource("routes");
-    routes.addMethod("POST", mockIntegration, protectedMethodOptions);
-    routes.addMethod("GET", mockIntegration, protectedMethodOptions);
+    routes.addMethod("POST", routeIntegration, protectedMethodOptions);
+    routes.addMethod("GET", routeIntegration, protectedMethodOptions);
 
     const routesSearch = routes.addResource("search");
     routesSearch.addMethod("GET", mockIntegration, protectedMethodOptions);
 
     const routeById = routes.addResource("{routeId}");
-    routeById.addMethod("DELETE", mockIntegration, protectedMethodOptions);
+    routeById.addMethod("DELETE", routeIntegration, protectedMethodOptions);
 
     const riskScores = routeById.addResource("risk-scores");
     riskScores.addMethod("GET", mockIntegration, protectedMethodOptions);
