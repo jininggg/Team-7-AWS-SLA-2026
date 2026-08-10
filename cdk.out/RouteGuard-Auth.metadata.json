@@ -8,6 +8,14 @@
       ]
     }
   ],
+  "/RouteGuard-Auth/UserProfilesTable": [
+    {
+      "type": "aws:cdk:hasPhysicalName",
+      "data": {
+        "Ref": "UserProfilesTableF49D814C"
+      }
+    }
+  ],
   "/RouteGuard-Auth/UserPoolId": [
     {
       "type": "aws:cdk:logicalId",
@@ -16,7 +24,7 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:164:5)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:219:5)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -30,7 +38,7 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:170:5)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:225:5)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -44,7 +52,21 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:176:5)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:231:5)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/UserProfilesTableName": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "UserProfilesTableName"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:237:5)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -76,6 +98,66 @@
       ]
     }
   ],
+  "/RouteGuard-Auth/UserProfilesTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "UserProfilesTableF49D814C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Table2 in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:39:30)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/PostConfirmationFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PostConfirmationFnE0D8EF4F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:47:32)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/CaregiverManagementFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CaregiverManagementFnE6CDF5C0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:63:35)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardUserPool/PostConfirmationCognito": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardUserPoolPostConfirmationCognitoA9170BD6"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new UserPool2 in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:79:21)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node..."
+      ]
+    }
+  ],
   "/RouteGuard-Auth/RouteGuardUserPool/Resource": [
     {
       "type": "aws:cdk:logicalId",
@@ -85,7 +167,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new UserPool2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:28:21)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:79:21)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -100,7 +182,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:68:16)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -115,7 +197,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:68:16)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -130,7 +212,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:68:16)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -145,7 +227,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new CognitoUserPoolsAuthorizer2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:89:23)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:143:23)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -165,6 +247,36 @@
       ]
     }
   ],
+  "/RouteGuard-Auth/PostConfirmationFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PostConfirmationFnServiceRole5E4DC5AE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:47:32)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/CaregiverManagementFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CaregiverManagementFnServiceRoleB14B391A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:63:35)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
   "/RouteGuard-Auth/RouteGuardUserPool/smsRole/Resource": [
     {
       "type": "aws:cdk:logicalId",
@@ -174,7 +286,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new UserPool2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:28:21)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:79:21)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node..."
       ]
@@ -189,7 +301,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addClient in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:55:41)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:109:41)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -204,7 +316,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:68:16)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node..."
       ]
@@ -213,13 +325,13 @@
   "/RouteGuard-Auth/RouteGuardApi/Deployment/Resource": [
     {
       "type": "aws:cdk:logicalId",
-      "data": "RouteGuardApiDeploymentE17668A2dcf7842745f0b79eacb61c1ef96ebfdd"
+      "data": "RouteGuardApiDeploymentE17668A2905c5dfc3dae884ee4683478052f7292"
     },
     {
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:68:16)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node..."
       ]
@@ -234,9 +346,35 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:68:16)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/PostConfirmationFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PostConfirmationFnServiceRoleDefaultPolicy7B6816CA"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/CaregiverManagementFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CaregiverManagementFnServiceRoleDefaultPolicy7F783B09"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
       ]
     }
   ],
@@ -249,7 +387,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:68:16)"
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:16)"
       ]
     }
   ],
@@ -262,7 +400,22 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:42)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:178:42)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofile1029B20A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:184:35)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -277,7 +430,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:128:39)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:192:39)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -292,7 +445,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:140:34)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:201:34)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -307,7 +460,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:159:31)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:215:31)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -322,7 +475,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:122:42)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:178:42)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -336,7 +489,36 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:123:20)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:179:20)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofileOPTIONS82A6C8B1"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:184:35)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversB63C1A69"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:185:32)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -351,7 +533,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:128:39)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:192:39)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -365,7 +547,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:130:17)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:193:17)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -380,7 +562,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:132:17)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:194:17)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -395,7 +577,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:135:40)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:196:40)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -410,7 +592,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:140:34)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:201:34)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -424,7 +606,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:142:12)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:202:12)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -439,7 +621,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:144:12)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:203:12)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -454,7 +636,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:147:33)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:205:33)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -469,7 +651,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:151:30)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:208:30)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -484,7 +666,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:159:31)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:215:31)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -498,7 +680,111 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:161:9)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:216:9)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversOPTIONSC61CD214"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:185:32)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/PUT/ApiPermission.RouteGuardAuthRouteGuardApi37B5F533.PUT..profile.caregivers": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversPUTApiPermissionRouteGuardAuthRouteGuardApi37B5F533PUTprofilecaregivers9E122C22"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:187:16)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/PUT/ApiPermission.Test.RouteGuardAuthRouteGuardApi37B5F533.PUT..profile.caregivers": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversPUTApiPermissionTestRouteGuardAuthRouteGuardApi37B5F533PUTprofilecaregiversB4C2C499"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:187:16)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/PUT/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversPUT428D6614"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:187:16)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/GET/ApiPermission.RouteGuardAuthRouteGuardApi37B5F533.GET..profile.caregivers": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversGETApiPermissionRouteGuardAuthRouteGuardApi37B5F533GETprofilecaregiversDD07E606"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:189:16)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/GET/ApiPermission.Test.RouteGuardAuthRouteGuardApi37B5F533.GET..profile.caregivers": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversGETApiPermissionTestRouteGuardAuthRouteGuardApi37B5F533GETprofilecaregivers00547632"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:189:16)",
+        "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
+        "...node internals, ts-node..."
+      ]
+    }
+  ],
+  "/RouteGuard-Auth/RouteGuardApi/Default/profile/caregivers/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RouteGuardApiprofilecaregiversGET3D59328D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:189:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -513,7 +799,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:135:40)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:196:40)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -527,7 +813,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:136:44)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:197:44)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -542,7 +828,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:147:33)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:205:33)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -556,7 +842,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:148:18)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:206:18)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -571,7 +857,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:151:30)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:208:30)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -585,7 +871,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:152:15)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:209:15)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -600,7 +886,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:155:34)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:211:34)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -615,7 +901,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:136:44)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:197:44)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -629,7 +915,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:137:21)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:198:21)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
@@ -644,7 +930,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addResource in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:155:34)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:211:34)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)"
       ]
     }
@@ -658,7 +944,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...WrappedClass.addMethod in aws-cdk-lib...",
-        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:156:16)",
+        "new AuthStack (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/stacks/auth-stack.ts:212:16)",
         "<anonymous> (/Users/xiangyingg/Documents/GitHub/Team-7-AWS-SLA-2026/infra/app.ts:7:1)",
         "...node internals, ts-node, ts-node..."
       ]
