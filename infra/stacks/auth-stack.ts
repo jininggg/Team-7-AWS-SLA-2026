@@ -1,15 +1,24 @@
 import * as cdk from "aws-cdk-lib";
 import * as cognito from "aws-cdk-lib/aws-cognito";
 import * as apigateway from "aws-cdk-lib/aws-apigateway";
+import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
+import * as lambda from "aws-cdk-lib/aws-lambda";
+import * as path from "path";
 import { Construct } from "constructs";
 
 /**
- * AuthStack provisions the AWS Cognito User Pool, App Client, and API Gateway
- * REST API with a Cognito authorizer attached to all protected endpoints.
+ * AuthStack provisions the AWS Cognito User Pool, App Client, API Gateway
+ * REST API with a Cognito authorizer, the User Profiles DynamoDB table,
+ * post-confirmation Lambda trigger, and caregiver management endpoint.
  *
  * Requirements addressed:
  *  - 7.1: Authenticate users via AWS Cognito
  *  - 7.2: Deny access and redirect to login on auth failure / expired session
+ *  - 7.3: Create User_Profile on registration linked to Cognito identity
+ *  - 7.4: Validate caregiver contacts (E.164 phone or email)
+ *  - 7.5: Return field-level errors on invalid caregiver contact
+ *  - 7.6: Max 3 caregivers per user
+ *  - 7.7: Reject additions beyond the caregiver limit
  */
 export class AuthStack extends cdk.Stack {
   /** The Cognito User Pool for RouteGuard users */
@@ -20,9 +29,51 @@ export class AuthStack extends cdk.Stack {
   public readonly api: apigateway.RestApi;
   /** The Cognito authorizer attached to protected routes */
   public readonly authorizer: apigateway.CognitoUserPoolsAuthorizer;
+  /** The User Profiles DynamoDB table */
+  public readonly userProfilesTable: dynamodb.Table;
 
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
+
+    // ─── DynamoDB: User Profiles Table ───────────────────────────────────────────
+    this.userProfilesTable = new dynamodb.Table(this, "UserProfilesTable", {
+      tableName: "routeguard-user-profiles",
+      partitionKey: { name: "userId", type: dynamodb.AttributeType.STRING },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      removalPolicy: cdk.RemovalPolicy.DESTROY, // MVP
+    });
+
+    // ─── Lambda: Post-Confirmation Trigger ───────────────────────────────────────
+    const postConfirmationFn = new lambda.Function(this, "PostConfirmationFn", {
+      functionName: "routeguard-post-confirmation",
+      runtime: lambda.Runtime.NODEJS_20_X,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset(
+        path.join(__dirname, "../../src/lambdas/post-confirmation")
+      ),
+      environment: {
+        USER_PROFILES_TABLE: this.userProfilesTable.tableName,
+      },
+      timeout: cdk.Duration.seconds(10),
+      memorySize: 256,
+    });
+    this.userProfilesTable.grantWriteData(postConfirmationFn);
+
+    // ─── Lambda: Caregiver Management ────────────────────────────────────────────
+    const caregiverManagementFn = new lambda.Function(this, "CaregiverManagementFn", {
+      functionName: "routeguard-caregiver-management",
+      runtime: lambda.Runtime.NODEJS_20_X,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset(
+        path.join(__dirname, "../../src/lambdas/caregiver-management")
+      ),
+      environment: {
+        USER_PROFILES_TABLE: this.userProfilesTable.tableName,
+      },
+      timeout: cdk.Duration.seconds(10),
+      memorySize: 256,
+    });
+    this.userProfilesTable.grantReadWriteData(caregiverManagementFn);
 
     // ─── Cognito User Pool ───────────────────────────────────────────────────────
     this.userPool = new cognito.UserPool(this, "RouteGuardUserPool", {
@@ -48,7 +99,10 @@ export class AuthStack extends cdk.Stack {
         requireSymbols: false,
       },
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
-      removalPolicy: cdk.RemovalPolicy.DESTROY, // MVP — not production
+      lambdaTriggers: {
+        postConfirmation: postConfirmationFn,
+      },
+      removalPolicy: cdk.RemovalPolicy.DESTROY, // MVP
     });
 
     // ─── User Pool Client (for mobile app and web dashboard) ─────────────────────
@@ -97,13 +151,12 @@ export class AuthStack extends cdk.Stack {
     );
 
     // ─── Define Protected Endpoints ──────────────────────────────────────────────
-    // Common method options requiring Cognito auth
     const protectedMethodOptions: apigateway.MethodOptions = {
       authorizationType: apigateway.AuthorizationType.COGNITO,
       authorizer: this.authorizer,
     };
 
-    // Mock integration placeholder — Lambda integrations will be wired in Task 11.1
+    // Mock integration placeholder — Lambda integrations wired in Task 11.1
     const mockIntegration = new apigateway.MockIntegration({
       integrationResponses: [
         {
@@ -118,46 +171,48 @@ export class AuthStack extends cdk.Stack {
       },
     });
 
+    // Caregiver management integration — live Lambda
+    const caregiverIntegration = new apigateway.LambdaIntegration(caregiverManagementFn);
+
     // Health check — unprotected
     const healthResource = this.api.root.addResource("health");
     healthResource.addMethod("GET", mockIntegration, {
       authorizationType: apigateway.AuthorizationType.NONE,
     });
 
+    // ── Profile endpoints ────────────────────────────────────────────────────────
+    const profile = this.api.root.addResource("profile");
+    const caregivers = profile.addResource("caregivers");
+    // PUT /profile/caregivers — update caregiver list
+    caregivers.addMethod("PUT", caregiverIntegration, protectedMethodOptions);
+    // GET /profile/caregivers — get caregiver list
+    caregivers.addMethod("GET", caregiverIntegration, protectedMethodOptions);
+
     // ── Disruptions endpoints ────────────────────────────────────────────────────
     const disruptions = this.api.root.addResource("disruptions");
-    // POST /disruptions
     disruptions.addMethod("POST", mockIntegration, protectedMethodOptions);
-    // GET /disruptions?status=active
     disruptions.addMethod("GET", mockIntegration, protectedMethodOptions);
 
-    // PUT /disruptions/{disruptionId}/resolve
     const disruptionById = disruptions.addResource("{disruptionId}");
     const resolveResource = disruptionById.addResource("resolve");
     resolveResource.addMethod("PUT", mockIntegration, protectedMethodOptions);
 
     // ── Routes endpoints ─────────────────────────────────────────────────────────
     const routes = this.api.root.addResource("routes");
-    // POST /routes
     routes.addMethod("POST", mockIntegration, protectedMethodOptions);
-    // GET /routes
     routes.addMethod("GET", mockIntegration, protectedMethodOptions);
 
-    // GET /routes/search
     const routesSearch = routes.addResource("search");
     routesSearch.addMethod("GET", mockIntegration, protectedMethodOptions);
 
-    // DELETE /routes/{routeId}
     const routeById = routes.addResource("{routeId}");
     routeById.addMethod("DELETE", mockIntegration, protectedMethodOptions);
 
-    // GET /routes/{routeId}/risk-scores
     const riskScores = routeById.addResource("risk-scores");
     riskScores.addMethod("GET", mockIntegration, protectedMethodOptions);
 
     // ── SOS endpoint ─────────────────────────────────────────────────────────────
     const sos = this.api.root.addResource("sos");
-    // POST /sos
     sos.addMethod("POST", mockIntegration, protectedMethodOptions);
 
     // ─── Stack Outputs ───────────────────────────────────────────────────────────
@@ -177,6 +232,12 @@ export class AuthStack extends cdk.Stack {
       value: this.api.url,
       description: "API Gateway endpoint URL",
       exportName: "RouteGuard-ApiEndpoint",
+    });
+
+    new cdk.CfnOutput(this, "UserProfilesTableName", {
+      value: this.userProfilesTable.tableName,
+      description: "User Profiles DynamoDB table name",
+      exportName: "RouteGuard-UserProfilesTableName",
     });
   }
 }
