@@ -8,19 +8,27 @@
     "cdk": "cdk",
     "synth": "cdk synth",
     "deploy": "cdk deploy",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:property": "vitest run tests/property",
+    "test:integration": "vitest run tests/integration"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
     "aws-cdk": "^2.170.0",
     "typescript": "~5.4.0",
     "vitest": "^1.6.0",
-    "fast-check": "^3.15.0"
+    "fast-check": "^3.15.0",
+    "ts-node": "^10.9.2"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.170.0",
     "constructs": "^10.3.0",
-    "@aws-sdk/client-dynamodb": "^3.500.0",
-    "@aws-sdk/util-dynamodb": "^3.500.0"
+    "@aws-sdk/client-dynamodb": "^3.525.0",
+    "@aws-sdk/lib-dynamodb": "^3.525.0",
+    "@aws-sdk/util-dynamodb": "^3.525.0",
+    "@aws-sdk/client-sns": "^3.525.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.525.0",
+    "uuid": "^9.0.0"
   }
 }
