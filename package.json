@@ -16,10 +16,13 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "aws-cdk": "^2.170.0",
+    "fast-check": "^3.15.0",
     "typescript": "~5.4.0",
-    "vitest": "^1.6.0",
+
+    "vitest": "^2.1.9",
     "fast-check": "^3.15.0",
     "ts-node": "^10.9.2"
+
   },
   "dependencies": {
     "aws-cdk-lib": "^2.170.0",
