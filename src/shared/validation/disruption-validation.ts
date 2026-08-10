@@ -55,14 +55,42 @@ const ISO_8601_REGEX =
 
 /**
  * Validates an ISO 8601 timestamp string.
- * Returns true only if the string matches the ISO 8601 format AND parses to a valid date.
+ * Returns true only if the string matches the ISO 8601 format AND represents a real date.
+ * Guards against JavaScript's Date silently rolling invalid dates forward
+ * (e.g., Feb 30 → March 2) by constructing a UTC date from extracted components
+ * and verifying the components survive the round-trip unchanged.
  */
 function isValidIso8601(value: string): boolean {
   if (!ISO_8601_REGEX.test(value)) {
     return false;
   }
-  const date = new Date(value);
-  return !isNaN(date.getTime());
+
+  // Extract year, month, day from the string (always the first 10 chars: YYYY-MM-DD)
+  const year = parseInt(value.substring(0, 4), 10);
+  const month = parseInt(value.substring(5, 7), 10);
+  const day = parseInt(value.substring(8, 10), 10);
+
+  // Validate the date components independently of timezone offset.
+  // Construct a UTC date from extracted components and check for rollover.
+  // This avoids the problem where a timezone offset causes the UTC day to differ
+  // from the local day in the input string.
+  const testDate = new Date(Date.UTC(year, month - 1, day));
+  if (isNaN(testDate.getTime())) {
+    return false;
+  }
+
+  // If Date rolled the values (e.g., Feb 30 → Mar 2), the components won't match
+  if (
+    testDate.getUTCFullYear() !== year ||
+    testDate.getUTCMonth() + 1 !== month ||
+    testDate.getUTCDate() !== day
+  ) {
+    return false;
+  }
+
+  // Also verify the full string parses without NaN (catches malformed time portions)
+  const fullDate = new Date(value);
+  return !isNaN(fullDate.getTime());
 }
 
 /**
