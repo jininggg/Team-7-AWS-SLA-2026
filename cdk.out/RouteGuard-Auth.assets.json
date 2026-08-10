@@ -1,0 +1,21 @@
+{
+  "version": "54.0.0",
+  "files": {
+    "8427b513bfed5bb33312638aad08a90b3d99c883ee91755dc0577dbd66d06f08": {
+      "displayName": "RouteGuard-Auth Template",
+      "source": {
+        "path": "RouteGuard-Auth.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "659544952534-ap-southeast-1-d61823cc": {
+          "bucketName": "cdk-hnb659fds-assets-659544952534-ap-southeast-1",
+          "objectKey": "8427b513bfed5bb33312638aad08a90b3d99c883ee91755dc0577dbd66d06f08.json",
+          "region": "ap-southeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::659544952534:role/cdk-hnb659fds-file-publishing-role-659544952534-ap-southeast-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

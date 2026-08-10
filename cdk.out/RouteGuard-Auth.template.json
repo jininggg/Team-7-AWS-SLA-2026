@@ -1,0 +1,1334 @@
+{
+ "Description": "RouteGuard authentication (Cognito) and API Gateway with authorizer",
+ "Resources": {
+  "RouteGuardUserPoolsmsRoleFFE8A34C": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Condition": {
+        "StringEquals": {
+         "sts:ExternalId": "RouteGuardAuthRouteGuardUserPool5A034FC8"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "cognito-idp.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Policies": [
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": "sns:Publish",
+         "Effect": "Allow",
+         "Resource": "*"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "sns-publish"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardUserPool/smsRole/Resource"
+   }
+  },
+  "RouteGuardUserPool63887ADA": {
+   "Type": "AWS::Cognito::UserPool",
+   "Properties": {
+    "AccountRecoverySetting": {
+     "RecoveryMechanisms": [
+      {
+       "Name": "verified_email",
+       "Priority": 1
+      }
+     ]
+    },
+    "AdminCreateUserConfig": {
+     "AllowAdminCreateUserOnly": false
+    },
+    "AutoVerifiedAttributes": [
+     "email",
+     "phone_number"
+    ],
+    "EmailVerificationMessage": "The verification code to your new account is {####}",
+    "EmailVerificationSubject": "Verify your new account",
+    "Policies": {
+     "PasswordPolicy": {
+      "MinimumLength": 8,
+      "RequireLowercase": true,
+      "RequireNumbers": true,
+      "RequireSymbols": false,
+      "RequireUppercase": true
+     }
+    },
+    "Schema": [
+     {
+      "Mutable": true,
+      "Name": "email",
+      "Required": true
+     },
+     {
+      "Mutable": true,
+      "Name": "phone_number",
+      "Required": false
+     }
+    ],
+    "SmsConfiguration": {
+     "ExternalId": "RouteGuardAuthRouteGuardUserPool5A034FC8",
+     "SnsCallerArn": {
+      "Fn::GetAtt": [
+       "RouteGuardUserPoolsmsRoleFFE8A34C",
+       "Arn"
+      ]
+     }
+    },
+    "SmsVerificationMessage": "The verification code to your new account is {####}",
+    "UserPoolName": "routeguard-users",
+    "UsernameAttributes": [
+     "email",
+     "phone_number"
+    ],
+    "VerificationMessageTemplate": {
+     "DefaultEmailOption": "CONFIRM_WITH_CODE",
+     "EmailMessage": "The verification code to your new account is {####}",
+     "EmailSubject": "Verify your new account",
+     "SmsMessage": "The verification code to your new account is {####}"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardUserPool/Resource"
+   }
+  },
+  "RouteGuardUserPoolRouteGuardAppClientB3D3A954": {
+   "Type": "AWS::Cognito::UserPoolClient",
+   "Properties": {
+    "AccessTokenValidity": 60,
+    "AllowedOAuthFlows": [
+     "implicit",
+     "code"
+    ],
+    "AllowedOAuthFlowsUserPoolClient": true,
+    "AllowedOAuthScopes": [
+     "profile",
+     "phone",
+     "email",
+     "openid",
+     "aws.cognito.signin.user.admin"
+    ],
+    "CallbackURLs": [
+     "https://example.com"
+    ],
+    "ClientName": "routeguard-app-client",
+    "ExplicitAuthFlows": [
+     "ALLOW_USER_PASSWORD_AUTH",
+     "ALLOW_USER_SRP_AUTH",
+     "ALLOW_REFRESH_TOKEN_AUTH"
+    ],
+    "IdTokenValidity": 60,
+    "PreventUserExistenceErrors": "ENABLED",
+    "RefreshTokenValidity": 43200,
+    "SupportedIdentityProviders": [
+     "COGNITO"
+    ],
+    "TokenValidityUnits": {
+     "AccessToken": "minutes",
+     "IdToken": "minutes",
+     "RefreshToken": "minutes"
+    },
+    "UserPoolId": {
+     "Ref": "RouteGuardUserPool63887ADA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardUserPool/RouteGuardAppClient/Resource"
+   }
+  },
+  "RouteGuardApiE9AC3B42": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "RouteGuard REST API for disruption alerts, route management, and SOS",
+    "Name": "RouteGuard API"
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Resource"
+   }
+  },
+  "RouteGuardApiCloudWatchRoleF849B4A0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/CloudWatchRole/Resource"
+   }
+  },
+  "RouteGuardApiAccount53891200": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "RouteGuardApiCloudWatchRoleF849B4A0",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "RouteGuardApiE9AC3B42"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Account"
+   }
+  },
+  "RouteGuardApiDeploymentE17668A2dcf7842745f0b79eacb61c1ef96ebfdd": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "RouteGuard REST API for disruption alerts, route management, and SOS",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "DependsOn": [
+    "RouteGuardApidisruptionsdisruptionIdOPTIONS8E8265F6",
+    "RouteGuardApidisruptionsdisruptionIdresolveOPTIONS0538BE71",
+    "RouteGuardApidisruptionsdisruptionIdresolvePUT6A888E34",
+    "RouteGuardApidisruptionsdisruptionIdresolve13E2583B",
+    "RouteGuardApidisruptionsdisruptionId3C93318D",
+    "RouteGuardApidisruptionsGETA8DEF212",
+    "RouteGuardApidisruptionsOPTIONSC2FF044A",
+    "RouteGuardApidisruptionsPOST24B1360D",
+    "RouteGuardApidisruptions3D796726",
+    "RouteGuardApihealthGET0824507F",
+    "RouteGuardApihealthOPTIONS0A5C0AAD",
+    "RouteGuardApihealth587CA91D",
+    "RouteGuardApiOPTIONS409FD4D5",
+    "RouteGuardApiroutesrouteIdDELETECDBB71E1",
+    "RouteGuardApiroutesrouteIdOPTIONS0B5682CD",
+    "RouteGuardApiroutesrouteId5C27C307",
+    "RouteGuardApiroutesrouteIdriskscoresGET9E858F89",
+    "RouteGuardApiroutesrouteIdriskscoresOPTIONS5E5C9351",
+    "RouteGuardApiroutesrouteIdriskscores60289CBC",
+    "RouteGuardApiroutesGETD2DEAB8C",
+    "RouteGuardApiroutesOPTIONS2FC891F0",
+    "RouteGuardApiroutesPOST84E536E9",
+    "RouteGuardApiroutesA15DA5CA",
+    "RouteGuardApiroutessearchGET3D41CD81",
+    "RouteGuardApiroutessearchOPTIONS87FEB314",
+    "RouteGuardApiroutessearch7F666F48",
+    "RouteGuardApisosOPTIONSF31A1820",
+    "RouteGuardApisosPOSTEFEC69D9",
+    "RouteGuardApisos79D4B369"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "RouteGuardApiDeploymentStagev18C252318": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "RouteGuardApiDeploymentE17668A2dcf7842745f0b79eacb61c1ef96ebfdd"
+    },
+    "MethodSettings": [
+     {
+      "DataTraceEnabled": false,
+      "HttpMethod": "*",
+      "ResourcePath": "/*",
+      "ThrottlingBurstLimit": 200,
+      "ThrottlingRateLimit": 100
+     }
+    ],
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    },
+    "StageName": "v1"
+   },
+   "DependsOn": [
+    "RouteGuardApiAccount53891200"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/DeploymentStage.v1/Resource"
+   }
+  },
+  "RouteGuardApiOPTIONS409FD4D5": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "RouteGuardApiE9AC3B42",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApihealth587CA91D": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "RouteGuardApiE9AC3B42",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "health",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/health/Resource"
+   }
+  },
+  "RouteGuardApihealthOPTIONS0A5C0AAD": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApihealth587CA91D"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/health/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApihealthGET0824507F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApihealth587CA91D"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/health/GET/Resource"
+   }
+  },
+  "RouteGuardApidisruptions3D796726": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "RouteGuardApiE9AC3B42",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "disruptions",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsOPTIONSC2FF044A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApidisruptions3D796726"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsPOST24B1360D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApidisruptions3D796726"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/POST/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsGETA8DEF212": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApidisruptions3D796726"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/GET/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsdisruptionId3C93318D": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "RouteGuardApidisruptions3D796726"
+    },
+    "PathPart": "{disruptionId}",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/{disruptionId}/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsdisruptionIdOPTIONS8E8265F6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApidisruptionsdisruptionId3C93318D"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/{disruptionId}/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsdisruptionIdresolve13E2583B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "RouteGuardApidisruptionsdisruptionId3C93318D"
+    },
+    "PathPart": "resolve",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/{disruptionId}/resolve/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsdisruptionIdresolveOPTIONS0538BE71": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApidisruptionsdisruptionIdresolve13E2583B"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/{disruptionId}/resolve/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApidisruptionsdisruptionIdresolvePUT6A888E34": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApidisruptionsdisruptionIdresolve13E2583B"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/disruptions/{disruptionId}/resolve/PUT/Resource"
+   }
+  },
+  "RouteGuardApiroutesA15DA5CA": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "RouteGuardApiE9AC3B42",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "routes",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/Resource"
+   }
+  },
+  "RouteGuardApiroutesOPTIONS2FC891F0": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutesA15DA5CA"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApiroutesPOST84E536E9": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutesA15DA5CA"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/POST/Resource"
+   }
+  },
+  "RouteGuardApiroutesGETD2DEAB8C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutesA15DA5CA"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/GET/Resource"
+   }
+  },
+  "RouteGuardApiroutessearch7F666F48": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "RouteGuardApiroutesA15DA5CA"
+    },
+    "PathPart": "search",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/search/Resource"
+   }
+  },
+  "RouteGuardApiroutessearchOPTIONS87FEB314": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutessearch7F666F48"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/search/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApiroutessearchGET3D41CD81": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutessearch7F666F48"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/search/GET/Resource"
+   }
+  },
+  "RouteGuardApiroutesrouteId5C27C307": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "RouteGuardApiroutesA15DA5CA"
+    },
+    "PathPart": "{routeId}",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/{routeId}/Resource"
+   }
+  },
+  "RouteGuardApiroutesrouteIdOPTIONS0B5682CD": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutesrouteId5C27C307"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/{routeId}/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApiroutesrouteIdDELETECDBB71E1": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutesrouteId5C27C307"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/{routeId}/DELETE/Resource"
+   }
+  },
+  "RouteGuardApiroutesrouteIdriskscores60289CBC": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "RouteGuardApiroutesrouteId5C27C307"
+    },
+    "PathPart": "risk-scores",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/{routeId}/risk-scores/Resource"
+   }
+  },
+  "RouteGuardApiroutesrouteIdriskscoresOPTIONS5E5C9351": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutesrouteIdriskscores60289CBC"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/{routeId}/risk-scores/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApiroutesrouteIdriskscoresGET9E858F89": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApiroutesrouteIdriskscores60289CBC"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/routes/{routeId}/risk-scores/GET/Resource"
+   }
+  },
+  "RouteGuardApisos79D4B369": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "RouteGuardApiE9AC3B42",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "sos",
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/sos/Resource"
+   }
+  },
+  "RouteGuardApisosOPTIONSF31A1820": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "RouteGuardApisos79D4B369"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/sos/OPTIONS/Resource"
+   }
+  },
+  "RouteGuardApisosPOSTEFEC69D9": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "RouteGuardAuthorizer17229861"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseTemplates": {
+        "application/json": "{\"message\":\"not yet implemented\"}"
+       },
+       "StatusCode": "200"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{\"statusCode\": 200}"
+     },
+     "Type": "MOCK"
+    },
+    "ResourceId": {
+     "Ref": "RouteGuardApisos79D4B369"
+    },
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardApi/Default/sos/POST/Resource"
+   }
+  },
+  "RouteGuardAuthorizer17229861": {
+   "Type": "AWS::ApiGateway::Authorizer",
+   "Properties": {
+    "IdentitySource": "method.request.header.Authorization",
+    "Name": "routeguard-cognito-authorizer",
+    "ProviderARNs": [
+     {
+      "Fn::GetAtt": [
+       "RouteGuardUserPool63887ADA",
+       "Arn"
+      ]
+     }
+    ],
+    "RestApiId": {
+     "Ref": "RouteGuardApiE9AC3B42"
+    },
+    "Type": "COGNITO_USER_POOLS"
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/RouteGuardAuthorizer/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02PTU/DMAyGf8vuqamKxL2MKwJ14jyF1HTe0rhKnFUjyn9H/Ro7+Xn9SP6ooHp5hnKnx1CY9lJY+oZ0EG0uSo/hmAx3joQhfQX0n8xW7X/cnTfYW0Inj2rpZEW6h9SwxUlONSs9UKcFR32D1GCQeqBZ/mNtDEcn6g0Hy7d+Hf2QDqK7eeICDQaO3uCrDqjeUU7cTnKlza5LVl7+2s4NdZQTe/pFPx9wTzlP+SPKECUrxy3COTxdqwqqEsrdORAVPjqhHqFZ6h+zcKB5UwEAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "RouteGuard-Auth/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "RouteGuardApiEndpoint6B3F2664": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "RouteGuardApiE9AC3B42"
+      },
+      ".execute-api.ap-southeast-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "RouteGuardApiDeploymentStagev18C252318"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "UserPoolId": {
+   "Description": "Cognito User Pool ID",
+   "Value": {
+    "Ref": "RouteGuardUserPool63887ADA"
+   },
+   "Export": {
+    "Name": "RouteGuard-UserPoolId"
+   }
+  },
+  "UserPoolClientId": {
+   "Description": "Cognito User Pool Client ID",
+   "Value": {
+    "Ref": "RouteGuardUserPoolRouteGuardAppClientB3D3A954"
+   },
+   "Export": {
+    "Name": "RouteGuard-UserPoolClientId"
+   }
+  },
+  "ApiEndpoint": {
+   "Description": "API Gateway endpoint URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "RouteGuardApiE9AC3B42"
+      },
+      ".execute-api.ap-southeast-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "RouteGuardApiDeploymentStagev18C252318"
+      },
+      "/"
+     ]
+    ]
+   },
+   "Export": {
+    "Name": "RouteGuard-ApiEndpoint"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
