@@ -1,16 +1,46 @@
 {
   "version": "54.0.0",
   "files": {
-    "8427b513bfed5bb33312638aad08a90b3d99c883ee91755dc0577dbd66d06f08": {
+    "2d9d24f9a51fce63aafae50cfeadad5bde1af6bfb4889ef97cd617258a718f80": {
+      "displayName": "PostConfirmationFn/Code",
+      "source": {
+        "path": "asset.2d9d24f9a51fce63aafae50cfeadad5bde1af6bfb4889ef97cd617258a718f80",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "659544952534-ap-southeast-1-36df7380": {
+          "bucketName": "cdk-hnb659fds-assets-659544952534-ap-southeast-1",
+          "objectKey": "2d9d24f9a51fce63aafae50cfeadad5bde1af6bfb4889ef97cd617258a718f80.zip",
+          "region": "ap-southeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::659544952534:role/cdk-hnb659fds-file-publishing-role-659544952534-ap-southeast-1"
+        }
+      }
+    },
+    "c506de86cd3306ed8cb0b1e599c47c27a3f256466871b0c8962af9fd3fc1dfe8": {
+      "displayName": "CaregiverManagementFn/Code",
+      "source": {
+        "path": "asset.c506de86cd3306ed8cb0b1e599c47c27a3f256466871b0c8962af9fd3fc1dfe8",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "659544952534-ap-southeast-1-f4b9e6d8": {
+          "bucketName": "cdk-hnb659fds-assets-659544952534-ap-southeast-1",
+          "objectKey": "c506de86cd3306ed8cb0b1e599c47c27a3f256466871b0c8962af9fd3fc1dfe8.zip",
+          "region": "ap-southeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::659544952534:role/cdk-hnb659fds-file-publishing-role-659544952534-ap-southeast-1"
+        }
+      }
+    },
+    "2982018fb9ba75b325a34a1dea49501583a9d098a909bf90a14c482887d17b7f": {
       "displayName": "RouteGuard-Auth Template",
       "source": {
         "path": "RouteGuard-Auth.template.json",
         "packaging": "file"
       },
       "destinations": {
-        "659544952534-ap-southeast-1-d61823cc": {
+        "659544952534-ap-southeast-1-242ae52a": {
           "bucketName": "cdk-hnb659fds-assets-659544952534-ap-southeast-1",
-          "objectKey": "8427b513bfed5bb33312638aad08a90b3d99c883ee91755dc0577dbd66d06f08.json",
+          "objectKey": "2982018fb9ba75b325a34a1dea49501583a9d098a909bf90a14c482887d17b7f.json",
           "region": "ap-southeast-1",
           "assumeRoleArn": "arn:${AWS::Partition}:iam::659544952534:role/cdk-hnb659fds-file-publishing-role-659544952534-ap-southeast-1"
         }
